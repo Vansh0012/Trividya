@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trivida | Course Overview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* =============== RESET =============== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background: #f7f3ff; color: #333; }
+
+    /* =============== NAVBAR =============== */
+    .navbar { background: linear-gradient(90deg, #6a0dad, #9b30ff, #7b68ee); padding: 15px 0; position: sticky; top: 0; width: 100%; z-index: 1000; box-shadow: 0 3px 10px rgba(0,0,0,0.15); }
+    .nav-container { width: 90%; max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #fff; }
+    .nav-links { display: flex; gap: 25px; list-style: none; }
+    .nav-links a { text-decoration: none; color: #fff; font-weight: 500; transition: 0.3s; }
+    .nav-links a:hover { color: #ffd6ff; }
+
+    /* Mobile Nav Toggle */
+    .menu-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .menu-toggle span { width: 25px; height: 3px; background: white; transition: 0.3s; }
+    .menu-toggle.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .menu-toggle.open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+    @media (max-width: 768px) {
+      .menu-toggle { display: flex; }
+      .nav-links { position: absolute; top: 65px; right: 0; background: #6a0dad; flex-direction: column; width: 100%; text-align: center; display: none; }
+      .nav-links.active { display: flex; }
+      .nav-links li { padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    }
+
+    /* =============== HERO =============== */
+    .course-hero { background: linear-gradient(135deg, #7b68ee, #6a0dad); color: #fff; text-align: center; padding: 120px 20px 80px; }
+    .course-hero h1 { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin-bottom: 20px; }
+    .course-hero p { font-size: 1.1rem; max-width: 650px; margin: 0 auto 35px; }
+    .start-course-btn { background: #FFD700; color: #000; border: none; padding: 14px 40px; border-radius: 40px; cursor: pointer; transition: 0.3s; font-size: 1rem; }
+    .start-course-btn:hover { transform: scale(1.05); background: #FFC400; }
+
+    /* =============== COURSE BODY =============== */
+    .course-body { padding: 60px 20px; }
+    .content-wrapper { display: grid; grid-template-columns: 1fr 3fr; gap: 30px; max-width: 1200px; margin: 0 auto; }
+    .sidebar { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+    .sidebar h3 { color: #6a0dad; margin-bottom: 15px; }
+    .sidebar ul { list-style: none; }
+    .sidebar ul li { padding: 10px 0; cursor: pointer; transition: 0.3s; }
+    .sidebar ul li:hover, .sidebar ul li.active { color: #6a0dad; font-weight: 600; }
+
+    .main-content { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); animation: fadeIn 0.5s ease; display: none; }
+    .main-content h2 { color: #6a0dad; margin-bottom: 15px; }
+    .main-content video { width: 100%; border-radius: 10px; margin-bottom: 20px; }
+    .intro-text { background: #f3e6ff; padding: 15px 20px; border-radius: 12px; margin-bottom: 20px; font-size: 1rem; color: #4b0082; }
+    .lesson-subparts h4 { margin-top: 15px; color: #6a0dad; font-weight: 600; }
+    .lesson-subparts p { margin-left: 15px; margin-bottom: 10px; color: #333; }
+    .lesson-actions { text-align: right; }
+    .next-btn { display: inline-block; background: linear-gradient(90deg, #7b68ee, #6a0dad); color: #fff; border: none; border-radius: 40px; padding: 12px 35px; font-size: 1rem; cursor: pointer; transition: 0.3s; }
+    .next-btn:hover { transform: scale(1.05); background: linear-gradient(90deg, #9b30ff, #7b68ee); }
+
+    /* Responsive Layout */
+    @media (max-width: 900px) {
+      .content-wrapper { grid-template-columns: 1fr; }
+      .sidebar { order: 2; }
+      .main-content { order: 1; }
+    }
+
+    /* =============== FOOTER =============== */
+    .footer { background: #6a0dad; color: #fff; padding: 50px 20px; margin-top: 50px; }
+    .footer-content { max-width: 1200px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
+    .footer-section h3, .footer-section h4 { font-family: 'Playfair Display', serif; margin-bottom: 10px; }
+    .footer-section a { display: block; color: #fff; text-decoration: none; margin-bottom: 6px; }
+    .footer-section a:hover { text-decoration: underline; }
+    .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.3); padding-top: 15px; margin-top: 15px; font-size: 0.9rem; }
+
+    /* Animation */
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo"><span class="logo-trivi">Trivi</span><span class="logo-dia">dia</span></div>
+    <ul class="nav-links">
+      <li><a href="INDEX3.HTML#home">Home</a></li>
+      <li><a href="INDEX3.HTML#browse-courses">Courses</a></li>
+      <li><a href="INDEX3.HTML#why-choose-us">Why Us</a></li>
+      <li><a href="INDEX3.HTML#faq">FAQ</a></li>
+    </ul>
+    <div class="menu-toggle" id="mobile-menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<header class="course-hero">
+  <div class="hero-content">
+    <h1>Digital Business Foundations</h1>
+    <p>Master business strategy, analytics, and innovation — the smart way to grow in a digital-first world.</p>
+    <button class="start-course-btn">Start Learning</button>
+  </div>
+</header>
+
+<!-- COURSE BODY -->
+<section class="course-body">
+  <div class="content-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h3>Course Modules</h3>
+      <ul>
+        <li class="active">Module 1 — Introduction</li>
+        <li>Module 2 — Business Strategy</li>
+        <li>Module 3 — Analytics in Action</li>
+        <li>Module 4 — Capstone Project</li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <h2>Module 1: Introduction</h2>
+      <p class="intro-text">Welcome to the course! In this module, you’ll get a clear overview of digital business, its impact, and what you’ll learn.</p>
+      <video controls poster="https://www.iimbx.edu.in/images/placeholder-course.jpg">
+        <source src="Lesson1.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+      <div class="lesson-subparts">
+        <h4>Lesson 1.1: Business Models in Digital Era</h4>
+        <p>Learn how companies are transforming traditional models using tech and data.</p>
+        <h4>Lesson 1.2: Key Concepts & Trends</h4>
+        <p>Understand essential digital business concepts, emerging trends, and frameworks.</p>
+      </div>
+      <div class="lesson-actions">
+        <button class="next-btn" id="next-module-btn">Next →</button>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>Trivida</h3>
+      <p>Empowering ethics, civic sense, and social learning for a better future.</p>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <a href="INDEX3.HTML#home">Home</a>
+      <a href="INDEX3.HTML#browse-courses">Courses</a>
+      <a href="INDEX3.HTML#why-choose-us">Why Us</a>
+      <a href="INDEX3.HTML#faq">FAQ</a>
+    </div>
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p>📧 info@trivida.org</p>
+      <p>📍 Mumbai, India</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 Trivida. All rights reserved.</div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('mobile-menu');
+  const navLinks = document.querySelector('.nav-links');
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    menuToggle.classList.toggle('open');
+  });
+
+  // Start Learning button & Next Module
+  const startBtn = document.querySelector(".start-course-btn");
+  const mainContent = document.querySelector(".main-content");
+  const nextBtn = document.getElementById("next-module-btn");
+  const sidebarItems = document.querySelectorAll(".sidebar ul li");
+
+  mainContent.style.display = "none";
+
+  startBtn.addEventListener("click", () => {
+    mainContent.style.display = "block";
+    mainContent.scrollIntoView({ behavior: "smooth" });
+  });
+
+  nextBtn.addEventListener("click", () => {
+    let activeIndex = [...sidebarItems].findIndex(li => li.classList.contains("active"));
+    if(activeIndex < sidebarItems.length -1){
+      sidebarItems[activeIndex].classList.remove("active");
+      sidebarItems[activeIndex+1].classList.add("active");
+      // Update main content title dynamically
+      document.querySelector(".main-content h2").textContent = sidebarItems[activeIndex+1].textContent;
+      document.querySelector(".main-content video").src = `Lesson${activeIndex+2}.mp4`;
+      mainContent.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+</script>
+
+</body>
+</html>

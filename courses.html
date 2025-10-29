@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trividya — Courses</title>
+
+  <!-- link to the CSS file below (save as courses.css) -->
+  <link rel="stylesheet" href="courses.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous" defer></script>
+  <script src="courses.js" defer></script>
+</head>
+<body>
+
+  <!-- NAVBAR: keep identical to your main site navbar for consistency -->
+  <nav id="navbar" class="sticky-navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-trivi">Trivi</span><span class="logo-dia">dya</span>
+      </div>
+
+      <div class="search-box">
+        <input type="text" placeholder="Search courses..." id="global-search" />
+        <i class="fas fa-search"></i>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html" class="active">Courses</a></li>
+        <li><a href="index.html#why-us">Why Us</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO on courses page -->
+  <header class="courses-hero">
+    <div class="hero-inner">
+      <h1>Explore our courses</h1>
+      <p>Career-focused, project-driven modules to build skills and impact.</p>
+    </div>
+  </header>
+
+  <!-- COURSES GRID -->
+  <main class="courses-section" id="courses">
+    <div class="container">
+      <div class="controls">
+        <div class="sort-msg">Showing <strong>4</strong> courses</div>
+        <div class="view-help">Click a card to view details</div>
+      </div>
+
+      <div class="course-grid" id="courseGrid">
+        <!-- card 1 -->
+        <article class="course-card" data-course="Civic literacy">
+          <img src="Gemini_Generated_Image_deiafudeiafudeia.png" alt="Digital Marketing">
+          <div class="card-body">
+            <h3>Civic literacy</h3>
+            <p>Develop strong digital values, civic sense, and ethical online behavior.</p>
+            <div class="card-footer">
+              <button class="primary-btn course-cta" data-target="course1.html">View Course</button>
+              <button class="ghost-btn enroll-btn" data-course="digital-marketing">Enroll</button>
+            </div>
+          </div>
+        </article>
+
+    
+
+        <!-- card 3 -->
+        <article class="course-card" data-course="uiux">
+          <img src="image 3.png" alt="UI UX">
+          <div class="card-body">
+            <h3>Gender equality</h3>
+            <p>Learn leadership, inclusivity, and equality skills to build fair and empowered workplaces.</p>
+            <div class="card-footer">
+              <button class="primary-btn course-cta" data-target="course-details.html#uiux">View Course</button>
+              <button class="ghost-btn enroll-btn" data-course="uiux">Enroll</button>
+            </div>
+          </div>
+        </article>
+    <!-- card 2 -->
+        <article class="course-card" data-course="web-dev">
+          <img src="Image2.png" alt="Web Development">
+          <div class="card-body">
+            <h3>Financial literacy</h3>
+            <p>Master everyday money skills — from budgeting and saving to smart financial choices</p>
+            <div class="card-footer">
+              <button class="primary-btn course-cta" data-target="course-details.html#web-dev">View Course</button>
+              <button class="ghost-btn enroll-btn" data-course="web-dev">Enroll</button>
+            </div>
+          </div>
+        </article>
+        
+        <!-- card 4 -->
+        <article class="course-card" data-course="ethics">
+          <img src="Image 4.png" alt="Ethics">
+          <div class="card-body">
+            <h3>Anti-Corruption</h3>
+            <p>Understand the roots of corruption and learn how transparency builds a stronger society.</p>
+            <div class="card-footer">
+              <button class="primary-btn course-cta" data-target="course-details.html#ethics">View Course</button>
+              <button class="ghost-btn enroll-btn" data-course="ethics">Enroll</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- SIMPLE FOOTER -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <h3>Trividya</h3>
+        <p class="muted">Empowering ethics, civic sense and social learning.</p>
+      </div>
+      <div class="footer-right">
+        <p class="muted">© 2025 Trividya</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
